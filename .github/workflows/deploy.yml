@@ -1,0 +1,48 @@
+name: Deploy site to S3 + CloudFront
+
+on:
+  push:
+    branches: [main, claude/s3-testing-website-wrill5]
+    paths: ["site/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # needed for GitHub OIDC -> AWS
+  contents: read
+
+env:
+  S3_BUCKET: hms-s3-vibecoding
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check required repo variables
+        run: |
+          missing=0
+          for v in AWS_ROLE_ARN AWS_REGION CLOUDFRONT_DISTRIBUTION_ID; do
+            case "$v" in
+              AWS_ROLE_ARN) val="${{ vars.AWS_ROLE_ARN }}" ;;
+              AWS_REGION) val="${{ vars.AWS_REGION }}" ;;
+              CLOUDFRONT_DISTRIBUTION_ID) val="${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" ;;
+            esac
+            if [ -z "$val" ]; then echo "::error::Repository variable $v is not set (Settings > Secrets and variables > Actions > Variables)"; missing=1; fi
+          done
+          exit $missing
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Upload site to S3
+        run: aws s3 sync ./site "s3://${S3_BUCKET}" --delete
+
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" \
+            --paths "/*"

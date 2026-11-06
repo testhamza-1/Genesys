@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HMS Test Site</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card">
+    <h1>It works 🎉</h1>
+    <p>This test site is served from the <code>hms-s3-vibecoding</code> S3 bucket through CloudFront.</p>
+    <ul class="checks">
+      <li>✅ S3 upload</li>
+      <li>✅ CloudFront delivery</li>
+      <li id="js-check">⏳ JavaScript</li>
+    </ul>
+    <p class="meta">Loaded at <span id="time"></span></p>
+    <p><a href="does-not-exist.html">Test the error page →</a></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
