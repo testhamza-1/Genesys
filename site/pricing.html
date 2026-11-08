@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Genesys Pricing Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pricing.css">
+</head>
+<body class="pricing">
+  <div class="wrap">
+    <header class="top">
+      <a href="index.html" class="back">← Home</a>
+      <h1>Genesys Cloud pricing calculator</h1>
+      <p class="sub">Pick a main package, add extras and quantities, and see the total. Prices are editable.</p>
+    </header>
+
+    <div class="layout">
+      <div class="col-main">
+        <section class="panel">
+          <h2><span class="step">1</span> Main package</h2>
+          <div id="packages" class="pkg-grid" role="radiogroup" aria-label="Main package"></div>
+          <div class="row-inline">
+            <label for="users">Number of users (agents)</label>
+            <input id="users" type="number" min="0" step="1" value="10" inputmode="numeric">
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2><span class="step">2</span> Add-ons</h2>
+          <div class="table-wrap">
+            <table class="addons">
+              <thead>
+                <tr><th></th><th>Item</th><th>Unit price</th><th>Qty</th><th class="num">Monthly</th></tr>
+              </thead>
+              <tbody id="addons"></tbody>
+            </table>
+          </div>
+          <button id="add-custom" class="btn-ghost" type="button">+ Add custom item</button>
+        </section>
+      </div>
+
+      <aside class="col-side">
+        <section class="panel summary" aria-live="polite">
+          <h2>Summary</h2>
+          <ul id="lines" class="lines"></ul>
+          <div class="row-inline">
+            <label for="discount">Discount %</label>
+            <input id="discount" type="number" min="0" max="100" step="0.5" value="0">
+          </div>
+          <div class="totals">
+            <div><span>Monthly total</span><strong id="monthly">$0</strong></div>
+            <div><span>Annual total (×12)</span><strong id="annual">$0</strong></div>
+          </div>
+          <div class="actions">
+            <button id="copy" class="btn" type="button">Copy summary</button>
+            <button id="print" class="btn-ghost" type="button">Print / PDF</button>
+            <button id="reset" class="btn-ghost" type="button">Reset</button>
+          </div>
+          <p class="note"><span class="est">est.</span> = placeholder price, not confirmed by Genesys. Check against your official price book before quoting. List prices exclude tax, telecom and services.</p>
+        </section>
+      </aside>
+    </div>
+  </div>
+  <script src="pricing-data.js"></script>
+  <script src="pricing.js"></script>
+</body>
+</html>
