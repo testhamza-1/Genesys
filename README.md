@@ -1,6 +1,6 @@
 # Genesys — S3 test website
 
-Static test site in `site/`, deployed to the `hms-s3-vibecoding` S3 bucket and served via CloudFront.
+Static site in `site/`: replica of bayanatcx.com plus CX calculator, customer discovery, Genesys pricing and a chat widget. Deployed to the `hms-s3-vibecoding` S3 bucket via CloudFront. See `docs/ARCHITECTURE.md` for the backend and statistics roadmap.
 
 ## Deploy
 Pushing changes under `site/` to `main` (or `claude/s3-testing-website-wrill5`) runs

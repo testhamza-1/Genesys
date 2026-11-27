@@ -1,8 +1,8 @@
-body.pricing { display: block; place-items: initial; padding: 0; }
+
 .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
 .top h1 { margin: 8px 0 4px; font-size: 1.7rem; }
 .sub { color: var(--muted); margin: 0 0 20px; }
-.back { text-decoration: none; font-size: .9rem; }
+
 .col-main, .col-side { min-width: 0; }
 .layout { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
 @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
@@ -46,7 +46,7 @@ table.addons { width: 100%; border-collapse: collapse; font-size: .92rem; }
 .actions .btn-ghost { margin-top: 0; }
 .note { font-size: .78rem; color: var(--muted); margin-bottom: 0; }
 @media print {
-  .back, .actions, #add-custom, .rm { display: none !important; }
+  .actions, #add-custom, .rm { display: none !important; }
   .layout { grid-template-columns: 1fr; }
   .panel { box-shadow: none; border: 1px solid #ccc; }
 }

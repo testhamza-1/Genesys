@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | CX & CA Consultation</title>
+  <meta name="description" content="Get in touch and subscribe for updates.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+<div class="shell">
+  <header id="sidebar"></header>
+  <main>
+    <section class="section">
+      <p class="section-label">Contact us</p>
+      <h2>Talk to us</h2>
+      <p class="lead">Tell us about your business and we'll get back to you. You can also use the chat button in the corner.</p>
+      <form class="form" id="contact-form" style="margin:0 auto">
+        <label>Name <input name="name" required autocomplete="name"></label>
+        <label>Email <input name="email" type="email" required autocomplete="email"></label>
+        <label>Message <textarea name="message" rows="5" required></textarea></label>
+        <button class="btn" type="submit">Send</button>
+        <p id="contact-status" class="notice" hidden></p>
+      </form>
+    </section>
+    <section class="section">
+      <p class="section-label">Subscribe</p>
+      <p class="lead">Sign up to hear from us.</p>
+      <form class="form" id="subscribe-form" style="margin:0 auto">
+        <label>Email address <input name="email" type="email" required autocomplete="email"></label>
+        <button class="btn" type="submit">Sign up</button>
+      </form>
+    </section>
+    <footer id="footer"></footer>
+  </main>
+</div>
+<div id="chat-root"></div>
+<script src="config.js"></script>
+<script src="layout.js"></script>
+<script src="chat.js"></script>
+<script>
+(function () {
+  const C = window.SITE_CONFIG || {};
+  function mail(subject, body) {
+    if (!C.contactEmail) { return false; }
+    location.href = "mailto:" + C.contactEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    return true;
+  }
+  document.getElementById("contact-form").addEventListener("submit", function (e) {
+    e.preventDefault(); const f = new FormData(this); const s = document.getElementById("contact-status");
+    const ok = mail("Website enquiry from " + f.get("name"), f.get("message") + "\n\n" + f.get("name") + " <" + f.get("email") + ">");
+    s.hidden = false; s.textContent = ok ? "Opening your email app..." : "Thanks! The contact inbox is not set up yet. Please try the chat for now.";
+  });
+  document.getElementById("subscribe-form").addEventListener("submit", function (e) {
+    e.preventDefault(); const ok = mail("Newsletter sign-up", new FormData(this).get("email"));
+    this.querySelector("button").textContent = ok ? "Opening email..." : "Thanks!";
+  });
+})();
+</script></body>
+</html>

@@ -1,0 +1,17 @@
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.calc { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; }
+.calc h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.calc .what { color: var(--muted); font-size: .85rem; margin: 0 0 14px; }
+.calc label { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: .9rem; margin: 6px 0; }
+.calc input { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; width: 110px; text-align: right; }
+.calc .out { margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--line); }
+.calc .big { font-size: 2rem; font-weight: 700; font-family: Raleway, Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.calc .sub { font-size: .85rem; color: var(--muted); }
+.calc .formula { font-size: .78rem; color: var(--muted); margin-top: 8px; }
+.band { display: inline-block; font-size: .75rem; font-weight: 700; border-radius: 999px; padding: 2px 10px; margin-left: 8px; vertical-align: middle; }
+.band.good { background: rgba(46,160,67,.18); color: #1f7a33; }
+.band.ok { background: rgba(255,170,0,.2); color: #8a5a00; }
+.band.bad { background: rgba(220,60,60,.16); color: #a32626; }
+@media (prefers-color-scheme: dark) { .band.good { color: #7fd38f; } .band.ok { color: #ffc65c; } .band.bad { color: #ff8f8f; } }
+.cx-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 20px; }
+.btn-ghost { font: inherit; background: transparent; color: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
