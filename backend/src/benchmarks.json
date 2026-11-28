@@ -1,0 +1,18 @@
+{
+  "_note": "Industry averages for each dimension, scored 0-10. null = not set yet (shown as '-'). Fill these from your own research or from the average of past discovery runs per industry.",
+  "dimensions": ["Digital channels", "Self-service", "Responsiveness", "Transparency", "Customer sentiment"],
+  "verticals": {
+    "Banking & Financial Services": { "Digital channels": null, "Self-service": null, "Responsiveness": null, "Transparency": null, "Customer sentiment": null },
+    "Telecom": { "Digital channels": null, "Self-service": null, "Responsiveness": null, "Transparency": null, "Customer sentiment": null },
+    "Retail & E-commerce": { "Digital channels": null, "Self-service": null, "Responsiveness": null, "Transparency": null, "Customer sentiment": null },
+    "Healthcare": { "Digital channels": null, "Self-service": null, "Responsiveness": null, "Transparency": null, "Customer sentiment": null },
+    "Insurance": { "Digital channels": null, "Self-service": null, "Responsiveness": null, "Transparency": null, "Customer sentiment": null },
+    "Government & Public Sector": { "Digital channels": null, "Self-service": null, "Responsiveness": null, "Transparency": null, "Customer sentiment": null },
+    "Airlines & Travel": { "Digital channels": null, "Self-service": null, "Responsiveness": null, "Transparency": null, "Customer sentiment": null },
+    "Hospitality": { "Digital channels": null, "Self-service": null, "Responsiveness": null, "Transparency": null, "Customer sentiment": null },
+    "Utilities & Energy": { "Digital channels": null, "Self-service": null, "Responsiveness": null, "Transparency": null, "Customer sentiment": null },
+    "Automotive": { "Digital channels": null, "Self-service": null, "Responsiveness": null, "Transparency": null, "Customer sentiment": null },
+    "Education": { "Digital channels": null, "Self-service": null, "Responsiveness": null, "Transparency": null, "Customer sentiment": null },
+    "Other": { "Digital channels": null, "Self-service": null, "Responsiveness": null, "Transparency": null, "Customer sentiment": null }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "bayanat-cx-backend",
+  "private": true,
+  "type": "module",
+  "description": "AWS Lambda functions for the website chat and customer discovery",
+  "scripts": {
+    "build": "sh build.sh",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "zod": "^4.6.7"
+  }
+}

@@ -46,7 +46,10 @@ Response JSON expected by `discovery.js`:
 ```
 Chat API: `POST {messages:[{role, content}]}` returns `{reply: "..."}`.
 
-### LLM choice (decide before building)
+### LLM choice
+**Decision: start with Claude Haiku 5.5 (`claude-haiku-5-5`) for both chat and discovery.** Code is in `backend/` (see `backend/README.md`).
+To switch a function to another model later, set its `MODEL` environment variable.
+
 | Option | Cost | Notes |
 |---|---|---|
 | Claude Opus 5.5 (`claude-opus-5-5`) | $4 / $20 per million input/output tokens | Best quality for nuanced feedback analysis |

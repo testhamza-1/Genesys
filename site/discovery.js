@@ -16,11 +16,12 @@
       <div class="block"><h3>What customers like</h3>${list(r.strengths)}</div>
       <div class="block"><h3>Main pain points</h3>${list(r.painPoints)}</div>
       ${r.benchmarks && r.benchmarks.length ? `<div class="block"><h3>Compared with industry</h3><div class="table-wrap"><table>
-        <thead><tr><th>Metric</th><th class="num">${esc(name)}</th><th class="num">Industry average</th></tr></thead>
-        <tbody>${r.benchmarks.map((b) => `<tr><td>${esc(b.metric)}</td><td class="num">${esc(b.customer)}${esc(b.unit || "")}</td><td class="num">${esc(b.verticalAvg)}${esc(b.unit || "")}</td></tr>`).join("")}</tbody>
+        <thead><tr><th>Area (score 0-10)</th><th class="num">${esc(name)}</th><th class="num">Industry average</th><th>Evidence</th></tr></thead>
+        <tbody>${r.benchmarks.map((b) => `<tr><td>${esc(b.metric)}</td><td class="num">${esc(b.customer)}${esc(b.unit || "")}</td><td class="num">${esc(b.verticalAvg)}${esc(b.unit || "")}</td><td class="src">${esc(b.evidence || "")}</td></tr>`).join("")}</tbody>
       </table></div></div>` : ""}
       <div class="block"><h3>Recommendations</h3>${list(r.recommendations)}</div>
-      ${r.sources && r.sources.length ? `<div class="block"><h3>Sources checked</h3>${r.sources.map((u) => `<div class="src">${esc(u)}</div>`).join("")}</div>` : ""}
+      ${r.sources && r.sources.length ? `<div class="block"><h3>Sources checked</h3>${r.sources.map((u) => `<div class="src">${esc(u)}</div>`).join("")}
+        ${r.skipped && r.skipped.length ? `<h3 style="margin-top:14px">Not read</h3>${r.skipped.map((s) => `<div class="src">${esc(s.url)}: ${esc(s.reason)}</div>`).join("")}` : ""}</div>` : ""}
     </div>`;
   }
 
@@ -41,10 +42,11 @@
     out.innerHTML = "";
     try {
       const r = await fetch(C.discoveryApiUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      render(payload.customer, await r.json());
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(data.error || "HTTP " + r.status);
+      render(payload.customer, data);
     } catch (err) {
-      out.innerHTML = `<div class="report"><div class="notice">Sorry, discovery failed (${esc(err.message)}). Please try again later.</div></div>`;
+      out.innerHTML = `<div class="report"><div class="notice">Sorry, discovery failed: ${esc(err.message)}</div></div>`;
     } finally { btn.disabled = false; btn.textContent = "Run discovery"; }
   });
 })();
